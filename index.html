@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Conquiste a Marvada 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffe6f0;
+}
+
+#container {
+  display: flex;
+  height: 100vh;
+}
+
+/* LADO ESQUERDO – AMOR CLICÁVEL */
+#lado-esquerdo {
+  width: 40%;
+  background: #ffd6e8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#amor-click {
+  width: 280px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+#amor-click:active {
+  transform: scale(0.95);
+}
+
+/* LADO DIREITO – JOGO */
+#lado-direito {
+  width: 60%;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+h1 {
+  color: #d63384;
+}
+
+#contador {
+  font-size: 26px;
+  margin: 15px 0;
+}
+
+.upgrade {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #ff69b4;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #ccc;
+}
+
+#mensagem {
+  margin: 15px 0;
+  font-style: italic;
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+
+  <!-- LADO ESQUERDO -->
+  <div id="lado-esquerdo">
+    <img src="amor.png" id="amor-click" onclick="clicar()" alt="Amor">
+  </div>
+
+  <!-- LADO DIREITO -->
+  <div id="lado-direito">
+
+    <h1>A Marvada ainda está solteira. Essa é sua chance.</h1>
+
+    <div id="contador">💖 Amor: 0</div>
+
+    <div id="mensagem"></div>
+
+    <h2>💞 Melhorias</h2>
+    <div id="upgrades"></div>
+
+  </div>
+
+</div>
+
+<script>
+let amor = 0;
+let amorPorSegundo = 0;
+
+const mensagens = [
+  {valor: 1, texto: "Oi Kuksz."},
+  {valor: 10, texto: "Isso aqui era pra ser só um joguinho."},
+  {valor: 50, texto: "Quer ir no carnaval comigo?"},
+  {valor: 100, texto: "Marvada está oficialmente interessada"},
+  {valor: 300, texto: "Bora beijar"},
+  {valor: 750, texto: "Vem assistir um filme aqui em casa"},
+    {valor: 900, texto: "Bora transar" },
+    {valor: 1500, texto: "Vamo na festa do milho"},
+    {valor: 2500, texto: "Eu te amo"},
+    {valor: 3000, texto: "Marvada está oficialmente apaixonada"},
+    {valor: 5000, texto: "Marvada te ama"}
+];
+
+const mensagensInfinitas = [
+  "Mais amor pra Kuksz.",
+  "Você é lindo.",
+  "Você é meu nenem",
+  "Amor acumulando perigosamente.",
+  "Clica mais safado."
+];
+
+const upgrades = [
+  {nome:"Cuphead", desc:"Jogue cuphead com ela", custo:50, aps:2},
+  {nome:"Alco", desc:"Tome um goró com ela", custo:150, aps:5},
+  {nome:"Barca insana", desc:"Coma uma barca insana com ela", custo:300, aps:25},
+  {nome:"Sexo", desc:"Coma a Marvada.", custo:800, aps:40},
+  {nome:"Pelúcias", desc:"Compre pelúcias pra ela.", custo:1000, aps:70},
+  {nome:"Presentinhos", desc:"Dê presentes pra ela.", custo:1700, aps:100},
+  {nome:"Sonecas", desc:"Tire um cochilo com ela", custo:2500, aps:250},
+  {nome:"Games", desc:"Jogue A Way Out com ela.", custo:5000, aps:400},
+  {nome:"Viagens", desc:"Leve ela pra viajar.", custo:8000, aps:900},
+  {nome:"Futuro Juntos", desc:"Isso aqui não tem fim.", custo:100000, aps:1000}
+];
+
+function clicar() {
+  amor++;
+  atualizar();
+  checarMensagens();
+}
+
+function atualizar() {
+  document.getElementById("contador").innerText = "💖 Amor: " + Math.floor(amor);
+}
+
+function checarMensagens() {
+  for (let m of mensagens) {
+    if (amor === m.valor) {
+      document.getElementById("mensagem").innerText = m.texto;
+      return;
+    }
+  }
+  if (amor > 1000 && Math.random() < 0.05) {
+    document.getElementById("mensagem").innerText =
+      mensagensInfinitas[Math.floor(Math.random()*mensagensInfinitas.length)];
+  }
+}
+
+function criarUpgrades() {
+  const div = document.getElementById("upgrades");
+  div.innerHTML = "";
+  upgrades.forEach((u, i) => {
+    const el = document.createElement("div");
+    el.className = "upgrade";
+    el.innerHTML = `
+      <strong>${u.nome}</strong><br>
+      ${u.desc}<br>
+      Custo: ${u.custo} 💖<br>
+      +${u.aps} amor/seg<br>
+      <button onclick="comprar(${i})">Comprar</button>
+    `;
+    div.appendChild(el);
+  });
+}
+
+function comprar(i) {
+  const u = upgrades[i];
+  if (amor >= u.custo) {
+    amor -= u.custo;
+    amorPorSegundo += u.aps;
+    u.custo = Math.floor(u.custo * 1.5);
+    criarUpgrades();
+    atualizar();
+  }
+}
+
+setInterval(() => {
+  amor += amorPorSegundo;
+  atualizar();
+  checarMensagens();
+}, 1000);
+
+criarUpgrades();
+</script>
+
+</body>
+</html>
